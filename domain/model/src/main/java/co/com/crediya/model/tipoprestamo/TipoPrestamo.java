@@ -17,5 +17,4 @@ public class TipoPrestamo {
     private Long id;
     private String nombre;
     private BigDecimal tasaInteres;
-    private boolean validacionAutomatica;
 }

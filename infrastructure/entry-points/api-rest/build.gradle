@@ -1,4 +1,5 @@
 dependencies {
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
     implementation project(':model')
     implementation project(':usecase')
 

@@ -32,7 +32,4 @@ public class TipoPrestamoEntity {
 
     @Column(name = "tasa_interes", nullable = false, precision = 7, scale = 4)
     private BigDecimal tasaInteres;
-
-    @Column(name = "validacion_automatica", nullable = false)
-    private boolean validacionAutomatica;
 }

@@ -1,4 +1,11 @@
 
 dependencies {
 	implementation 'org.reactivecommons.utils:object-mapper:0.1.0'
+	implementation project(':rest-consumer')
+}
+
+
+dependencies {
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'com.h2database:h2'
 }

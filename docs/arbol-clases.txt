@@ -1,0 +1,163 @@
+SOLICITUDES
+├── applications
+│   └── app-service
+│       └── src
+│           ├── main
+│           │   └── java
+│           │       └── co
+│           │           └── com
+│           │               └── crediya
+│           │                   ├── config
+│           │                   │   ├── ObjectMapperConfig.java
+│           │                   │   └── UseCasesConfig.java
+│           │                   └── MainApplication.java
+│           └── test
+│               └── java
+│                   └── co
+│                       └── com
+│                           └── crediya
+│                               ├── config
+│                               │   ├── ObjectMapperConfigTest.java
+│                               │   └── UseCasesConfigTest.java
+│                               └── SolicitudHttpIntegrationTest.java
+├── domain
+│   ├── model
+│   │   └── src
+│   │       ├── main
+│   │       │   └── java
+│   │       │       └── co
+│   │       │           └── com
+│   │       │               └── crediya
+│   │       │                   └── model
+│   │       │                       ├── solicitud
+│   │       │                       │   ├── exception
+│   │       │                       │   │   ├── BusinessException.java
+│   │       │                       │   │   └── ErrorCode.java
+│   │       │                       │   ├── gateways
+│   │       │                       │   │   └── SolicitudRepository.java
+│   │       │                       │   ├── CuotaCalculator.java
+│   │       │                       │   ├── EstadoSolicitud.java
+│   │       │                       │   ├── PageResult.java
+│   │       │                       │   └── Solicitud.java
+│   │       │                       ├── tipoprestamo
+│   │       │                       │   ├── gateways
+│   │       │                       │   │   └── TipoPrestamoRepository.java
+│   │       │                       │   └── TipoPrestamo.java
+│   │       │                       ├── user
+│   │       │                       │   └── Role.java
+│   │       │                       └── usuario
+│   │       │                           ├── exception
+│   │       │                           │   └── UsuarioServiceException.java
+│   │       │                           ├── gateways
+│   │       │                           │   └── UsuarioGateway.java
+│   │       │                           ├── AuthenticatedUser.java
+│   │       │                           └── UsuarioInfo.java
+│   │       └── test
+│   │           └── java
+│   │               └── co
+│   │                   └── com
+│   │                       └── crediya
+│   │                           └── model
+│   │                               └── solicitud
+│   │                                   └── CuotaCalculatorTest.java
+│   └── usecase
+│       └── src
+│           ├── main
+│           │   └── java
+│           │       └── co
+│           │           └── com
+│           │               └── crediya
+│           │                   └── usecase
+│           │                       ├── listarsolicitudes
+│           │                       │   └── ListarSolicitudesUseCase.java
+│           │                       └── registrarsolicitud
+│           │                           └── RegistrarSolicitudUseCase.java
+│           └── test
+│               └── java
+│                   └── co
+│                       └── com
+│                           └── crediya
+│                               └── usecase
+│                                   ├── listarsolicitudes
+│                                   │   └── ListarSolicitudesUseCaseTest.java
+│                                   └── registrarsolicitud
+│                                       └── RegistrarSolicitudUseCaseTest.java
+└── infrastructure
+    ├── driven-adapters
+    │   ├── jpa-repository
+    │   │   └── src
+    │   │       ├── main
+    │   │       │   └── java
+    │   │       │       └── co
+    │   │       │           └── com
+    │   │       │               └── crediya
+    │   │       │                   └── jpa
+    │   │       │                       ├── adapter
+    │   │       │                       │   ├── SolicitudRepositoryAdapter.java
+    │   │       │                       │   └── TipoPrestamoRepositoryAdapter.java
+    │   │       │                       ├── config
+    │   │       │                       │   ├── DBSecret.java
+    │   │       │                       │   └── JpaConfig.java
+    │   │       │                       ├── entity
+    │   │       │                       │   ├── SolicitudEntity.java
+    │   │       │                       │   └── TipoPrestamoEntity.java
+    │   │       │                       └── repository
+    │   │       │                           ├── SolicitudDataRepository.java
+    │   │       │                           └── TipoPrestamoDataRepository.java
+    │   │       └── test
+    │   │           └── java
+    │   │               └── co
+    │   │                   └── com
+    │   │                       └── crediya
+    │   │                           └── jpa
+    │   │                               ├── adapter
+    │   │                               │   └── SolicitudRepositoryAdapterTest.java
+    │   │                               └── config
+    │   │                                   └── JpaConfigTest.java
+    │   └── rest-consumer
+    │       └── src
+    │           └── main
+    │               └── java
+    │                   └── co
+    │                       └── com
+    │                           └── crediya
+    │                               └── restconsumer
+    │                                   └── RestAuthClient.java
+    └── entry-points
+        └── api-rest
+            └── src
+                ├── main
+                │   └── java
+                │       └── co
+                │           └── com
+                │               └── crediya
+                │                   └── api
+                │                       ├── config
+                │                       │   ├── CorsConfig.java
+                │                       │   ├── SecurityHeadersFilter.java
+                │                       │   └── TraceIdFilter.java
+                │                       ├── dto
+                │                       │   ├── CrearSolicitudRequest.java
+                │                       │   ├── SolicitudPageResponse.java
+                │                       │   └── SolicitudResponse.java
+                │                       ├── exception
+                │                       │   ├── ErrorResponse.java
+                │                       │   └── GlobalExceptionHandler.java
+                │                       ├── mapper
+                │                       │   └── SolicitudDtoMapper.java
+                │                       ├── security
+                │                       │   ├── AuthException.java
+                │                       │   ├── JwtInterceptor.java
+                │                       │   ├── JwtVerifier.java
+                │                       │   └── WebSecurityConfig.java
+                │                       └── SolicitudController.java
+                └── test
+                    └── java
+                        └── co
+                            └── com
+                                └── crediya
+                                    └── api
+                                        ├── config
+                                        │   ├── CorsConfigTest.java
+                                        │   └── SecurityHeadersFilterTest.java
+                                        └── TestConfig.java
