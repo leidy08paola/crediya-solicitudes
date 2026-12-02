@@ -23,7 +23,6 @@ public class TipoPrestamoRepositoryAdapter implements TipoPrestamoRepository {
                         .id(entity.getId())
                         .nombre(entity.getNombre())
                         .tasaInteres(entity.getTasaInteres())
-                        .validacionAutomatica(entity.isValidacionAutomatica())
                         .build());
     }
 }

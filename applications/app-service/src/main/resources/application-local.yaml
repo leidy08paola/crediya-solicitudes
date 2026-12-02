@@ -1,0 +1,6 @@
+spring:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/V1__schema.sql
+      data-locations: classpath:db/V2__tipos_local.sql

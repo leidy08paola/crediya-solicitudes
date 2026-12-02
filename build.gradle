@@ -25,3 +25,23 @@ subprojects {
     ext['jackson-bom.version'] = "3.2.4"
 }
 
+
+// HU-01 a HU-04: execute JUnit Jupiter tests and keep machine-readable evidence.
+subprojects {
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        reports.junitXml.required = true
+    }
+    dependencies { testRuntimeOnly 'org.junit.platform:junit-platform-launcher' }
+}
+
+// Mockito loads its agent at JVM startup; no dynamic attach is required on Java 25.
+subprojects {
+    configurations { mockitoAgent }
+    dependencies { mockitoAgent('org.mockito:mockito-core:5.23.0') { transitive = false } }
+    def agentPath = configurations.mockitoAgent.asPath
+    tasks.withType(Test).configureEach { jvmArgs "-javaagent:${agentPath}" }
+    // Mutation testing remains available as an explicit, separate check.
+    def runMutationTesting = providers.gradleProperty('mutationTesting').getOrElse('false').toBoolean()
+    tasks.matching { it.name == 'pitest' }.configureEach { onlyIf { runMutationTesting } }
+}

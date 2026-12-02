@@ -1,5 +1,6 @@
 package co.com.crediya.api.exception;
 
+import co.com.crediya.api.security.AuthException;
 import co.com.crediya.model.solicitud.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -29,10 +30,27 @@ public class GlobalExceptionHandler {
     private static final String INTERNAL_ERROR_CODE = "INTERNAL_ERROR";
     private static final String INTERNAL_ERROR_MESSAGE = "Ocurrió un error inesperado. Intenta nuevamente más tarde";
 
+    @ExceptionHandler(AuthException.class)
+    public ResponseEntity<ErrorResponse> handleAuth(AuthException ex) {
+        log.warn("Error de autenticación: {}", ex.getMessage());
+        return build(ex.getStatus(), "AUTHENTICATION_ERROR", ex.getMessage());
+    }
+
+    @ExceptionHandler(co.com.crediya.model.usuario.exception.UsuarioServiceException.class)
+    public ResponseEntity<ErrorResponse> handleDependency(co.com.crediya.model.usuario.exception.UsuarioServiceException ex) {
+        log.warn("Fallo de dependencia al validar usuario");
+        return build(HttpStatus.SERVICE_UNAVAILABLE, "AUTH_SERVICE_UNAVAILABLE", ex.getMessage());
+    }
+
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<ErrorResponse> handleBusiness(BusinessException ex) {
         log.warn("Error de negocio: {}", ex.getErrorCode());
-        return build(HttpStatus.BAD_REQUEST, ex.getErrorCode().name(), ex.getMessage());
+        HttpStatus status = switch (ex.getErrorCode()) {
+            case ACCESS_DENIED -> HttpStatus.FORBIDDEN;
+            case CLIENTE_NO_ENCONTRADO -> HttpStatus.NOT_FOUND;
+            default -> HttpStatus.BAD_REQUEST;
+        };
+        return build(status, ex.getErrorCode().name(), ex.getMessage());
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)

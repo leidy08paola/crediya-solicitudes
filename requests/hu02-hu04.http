@@ -1,0 +1,14 @@
+@baseUrl = http://localhost:8081
+@clienteToken = PEGAR_TOKEN_CLIENTE
+@asesorToken = PEGAR_TOKEN_ASESOR
+
+### HU-02 El documento debe coincidir con el token del CLIENTE
+POST {{baseUrl}}/api/v1/solicitud
+Authorization: Bearer {{clienteToken}}
+Content-Type: application/json
+
+{"documento_identidad":"1001234567","monto":5000000,"plazo":24,"tipo_prestamo":"LIBRE_INVERSION"}
+
+### HU-04 Solo ASESOR; pagina inicia en cero; size de 1 a 50
+GET {{baseUrl}}/api/v1/solicitud?estado=PENDIENTE_REVISION&page=0&size=10
+Authorization: Bearer {{asesorToken}}
